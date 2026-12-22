@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.13.2' }
+android {
+    namespace 'ai.walnut.lab'
+    compileSdk 36
+    defaultConfig { minSdk 24; targetSdk 36;  }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.activity:activity:1.9.0'
+    implementation 'ai.walnut.iz16_runtime:flutter_release:1.0'
+}
+android.sourceSets.main.java.srcDir '../../sdk/android'
