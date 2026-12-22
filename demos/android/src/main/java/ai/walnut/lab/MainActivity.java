@@ -53,7 +53,14 @@ public class MainActivity extends ComponentActivity {
             int id=m.getInt("id");
             String op=m.getString("op");
             JSONObject args=m.getJSONObject("args");
-            if(op.equals("export")){
+            if (op.equals("demoLanguage")) {
+                android.content.SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+                String language = args.optString("language");
+                if ("en".equals(language) || "zh".equals(language)) {
+                    prefs.edit().putString("language", language).apply();
+                }
+                reply(id, null, JSONObject.quote(prefs.getString("language", "en")));
+            } else if(op.equals("export")){
                 report=args.getString("report");exportId=id;
                 save.launch("IZ16-Android-"+System.currentTimeMillis()+".json");
             }else ring.call(op,args.toString(),(error,json)->reply(id,error,json));
