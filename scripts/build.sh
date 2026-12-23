@@ -12,7 +12,7 @@ case "$target" in
   android)
     cd demos/android
     ./gradlew assembleDebug
-    cp build/outputs/apk/debug/iz16-debug.apk "$LAB/artifacts/IZ16-Android.apk" ;;
+    cp build/outputs/apk/debug/owvr-debug.apk "$LAB/artifacts/OpenWalnutVoiceRing-Android.apk" ;;
   all)
     for platform in test android; do
       "$LAB/scripts/build.sh" "$platform"

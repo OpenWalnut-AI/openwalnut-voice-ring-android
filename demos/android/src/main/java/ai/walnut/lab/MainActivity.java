@@ -1,5 +1,5 @@
 package ai.walnut.lab;
-import ai.walnut.iz16.FullRing;
+import ai.walnut.owvr.FullRing;
 import android.os.Bundle;
 import android.view.*;
 import android.webkit.*;
@@ -39,7 +39,7 @@ public class MainActivity extends ComponentActivity {
         });
         view.addJavascriptInterface(new Object(){
             @JavascriptInterface public void postMessage(String s){runOnUiThread(()->handle(s));}
-        },"IZ16");
+        },"OpenWalnutVoiceRing");
         ring=new FullRing(this,"lab",this::send,(error,json)->{
             if(error!=null){view.loadData("SDK initialization failed","text/html","UTF-8");return;}
             try(java.io.InputStream in=getAssets().open("lab.html");java.util.Scanner reader=new java.util.Scanner(in,"UTF-8")){
@@ -62,7 +62,7 @@ public class MainActivity extends ComponentActivity {
                 reply(id, null, JSONObject.quote(prefs.getString("language", "en")));
             } else if(op.equals("export")){
                 report=args.getString("report");exportId=id;
-                save.launch("IZ16-Android-"+System.currentTimeMillis()+".json");
+                save.launch("OpenWalnutVoiceRing-Android-"+System.currentTimeMillis()+".json");
             }else ring.call(op,args.toString(),(error,json)->reply(id,error,json));
         }catch(JSONException ignored){}
     }
