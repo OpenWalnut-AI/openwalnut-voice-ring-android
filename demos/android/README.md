@@ -1,0 +1,24 @@
+# IZ16 Android demo
+
+[Entry point](src/main/java/ai/walnut/lab/MainActivity.java) · [Setup](../../README.md) · [API](../../docs/api.md) · [Device checklist](../../docs/device-checklist.md)
+
+Clone the entire repository. The demo uses the protected SDK under `sdk/` and the interface under `shared/`. Run these commands from the repository root. Choose the build target for your phone.
+
+```sh
+./scripts/build.sh test
+./scripts/build.sh android
+```
+
+## Android
+
+[Download the test APK](https://github.com/OpenWalnut-AI/iz16-android/releases/download/demo-v0.2.1/IZ16-Android.apk) from this private repository or install your local build with `adb install -r artifacts/IZ16-Android.apk`. This is a debug build for device testing. Allow Nearby devices on Android 12 or newer. Older Android versions require location access and location services.
+
+## Device check
+
+1. Disconnect the ring from other apps and phones. Keep it awake and nearby.
+2. Tap **Scan**, select your IZ16 and check the battery and firmware. Use **Reconnect** for a saved ring.
+3. Tap **Run tests**. Enable the wear option only while wearing the ring. An empty history can cause a skipped check.
+4. Use **Manual checks** for gestures and feedback. Recording requires separate consent. **Recording recovery** restarts the ring and changes its touch mode.
+5. Export the JSON report before leaving. It contains check results without readings or audio. Tap **Disconnect** before trying another demo.
+
+Use the top-right menu to switch between English and Simplified Chinese. The app remembers your selection.
