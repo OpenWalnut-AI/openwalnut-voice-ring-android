@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring Android API
 
+Follow the [feature guide](./features.md) for complete command and event flows.
+
 Use one session per signed-in account. The host handles authentication, permissions, recording consent and cloud storage. Keep the entire platform payload under `sdk/` together.
 
 ## Integration
@@ -52,6 +54,27 @@ The host supplies renderEvent, showError and onReply. Call ring.close(reply) bef
 Use `ring.call(operation, json, reply)`. The callback receives (error, result). On a non-null error stop and show the failure. Otherwise parse result and event strings with JSONTokener.
 
 Wait for open before issuing commands. Serialize calls except for stopping active work. After connection loss check `state`, then reconnect or scan if no ID is saved. Never retry destructive actions automatically. Stop active streams and close the session before switching accounts.
+
+## Integration examples
+
+Copy the provided Maven repository as a unit and link its Gradle coordinates. Add `FullRing.java` under the matching Java package or use the demo's source set configuration. Forward Bluetooth permission results and check the Android-version-specific permission guidance above.
+
+In your foreground `ComponentActivity`, store the adapter in a field and wait for the constructor's opened callback. Subscribe before scanning and post a device-list update for each `found` event. Keep the chosen ID in the row model and call this method only after the user selects it.
+
+```java
+import ai.walnut.owvr.FullRing;
+import org.json.JSONObject;
+
+static void connectSelection(FullRing ring, String id, FullRing.Reply reply) {
+    ring.call("connect", "{\"id\":" + JSONObject.quote(id) + "}", reply);
+}
+
+static void readHistory(FullRing ring, FullRing.Reply reply) {
+    ring.call("syncHistory", "{}", reply);
+}
+```
+
+For `connect`, parse the JSON object and inspect its `connected` flag. For `syncHistory`, parse the JSON array. The first callback parameter holds an error string if the call fails. Decode event strings as JSON objects with `type` and `value` and route them separately from replies. Register the `vitals` handler before sending `ring.call("measure", "{\"kind\":\"heartRate\",\"seconds\":30}", reply)`, then read the final result from the event. Call `ring.close(reply)` before changing accounts. Follow the [feature guide](./features.md) for all command sequences.
 
 ## Command reference
 
